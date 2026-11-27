@@ -64,7 +64,3 @@ pip install -r requirements.txt
 - 不把题录当成全文，不把搜索摘要当成已读证据
 - 模板与用户要求优先，冲突时先确认
 - 降级路径明确：无法联网时交付检索式，无法生成 Word 时交付 Markdown
-
-## 许可证
-
-MIT
