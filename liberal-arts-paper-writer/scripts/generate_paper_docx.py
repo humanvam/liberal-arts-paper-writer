@@ -3,9 +3,9 @@
 文科论文 Word 文档生成器
 
 两种用法：
-1. 默认版式（宋体/黑体 + GB/T 排版）
+1. 默认示例版式（宋体/黑体，具体格式按学校或期刊要求调整）
 2. 套模板：
-   - template_path=模板.docx  → 以模板为底稿，继承其样式、页眉页脚、页面设置
+    - template_path=模板.docx  → 载入模板后在末尾追加，不替换占位内容
    - style={...}              → 用字典逐项覆盖字体、字号、行距、缩进、页边距
 """
 
@@ -97,8 +97,8 @@ def create_paper_document(title, abstract, keywords, sections, references, outpu
         sections: 正文章节列表，元素为 {'title': '章节标题', 'content': ['段落', ...]}
         references: 参考文献列表
         output_path: 输出文件路径
-        style: 可选，逐项覆盖字体的字典，结构见 DEFAULTS
-        template_path: 可选，.docx 样板路径；给了就以样板为底稿
+        style: 可选，字体、字号、段落格式和页边距字典；未给出的键从 DEFAULTS 合并
+        template_path: 可选，.docx 样板路径；在底稿末尾追加，不定位替换占位内容
     """
     use_template = bool(template_path)
     if use_template:

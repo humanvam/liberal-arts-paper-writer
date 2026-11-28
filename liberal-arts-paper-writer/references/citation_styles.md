@@ -1,12 +1,14 @@
 # 引用格式规范指南
 
+本页为常用规则速查。所有格式示例（含人名、题名、年份、DOI 和网址）仅用于展示著录结构，未经本轮逐条核验，不得直接当作真实参考文献。中文本土化格式按目标学校或期刊要求处理。
+
 ## 一、主要引用格式概览
 
 | 格式名称 | 适用学科 | 主要特点 |
 |---------|---------|---------|
 | APA（第7版） | 心理学、教育学、社会科学 | 作者-年份制，注重时效性 |
 | MLA（第9版） | 文学、语言学、人文学科 | 作者-页码制，注重原文位置 |
-| Chicago | 历史学、艺术、出版 | 脚注/尾注制，注释详细 |
+| Chicago | 历史学、艺术、出版 | 注释—书目制或作者—年份制 |
 | GB/T 7714-2015 | 中文论文 | 国家标准，国内通用 |
 
 ---
@@ -16,18 +18,20 @@
 ### 1. 文内引用
 
 **基本格式：**
+- 以下人名与年份均为占位示例。中文示例保留汉字姓名；英文示例遵循 APA 的罗马字姓名规则。
 - 单作者：（张三，2020）或 张三（2020）指出……
-- 双作者：（张三 & 李四，2020）
-- 三作者及以上：（张三等，2020）或（Zhang et al., 2020）
+- 双作者：英文叙述式为 `Zhang and Li (2020)`，括号式为 `(Zhang & Li, 2020)`，每次都列两位作者；中文叙述式可写“张三和李四（2020）”，括号式连接符及标点按目标机构规范
+- 三作者及以上：英文文内引用从首次起通常写 `(Zhang et al., 2020)`，需要消歧时展开必要作者；中文“等”的写法按目标机构规范。此规则不用于省略文末作者列表
 - 机构作者：（北京大学，2021）
-- 无作者：（文章标题缩写，2020）
-- 佚名：（佚名，2020）
+- 无作者：用题名代替作者；文章、章节或网页的缩略题名加双引号，书籍或报告题名用斜体，例如 `("Shortened Article Title", 2020)`
+- 明确署名为“佚名”或 Anonymous：按该署名引用；仅仅缺少作者信息时不要自行填“佚名”
 - 同一作者同年多篇：（张三，2020a）（张三，2020b）
 
 **特殊位置：**
-- 直接引用：（张三，2020，第15页）
-- 引用著作：（张三，2020，第2章）
-- 引用网页：（张三，2020，第3段）
+- 有页码的直接引用：`(Zhang, 2020, p. 15)`；连续多页用 `pp. 15–16`。中文“第15页”等形式按目标机构规范
+- 无页码的网页直接引用：用段落号或“节标题＋该节段落号”等可定位信息，如 `(Zhang, 2020, para. 3)`；不要把打印预览页码当原文页码
+- 章节、表格或时间戳等定位方式须与实际来源对应。转述通常不强制页码，但定位有助于查证时可加
+- APA 英文直接引文达到40词时使用块状引文，不加引号；中文文本的分块要求按目标机构规范，不把英文词数直接换算成汉字数
 
 ### 2. 参考文献格式
 
@@ -66,14 +70,18 @@ Brown, T. (2018). Design thinking (2nd ed.). Harvard Business Review Press.
 ```
 
 **学位论文：**
+
+已公开或由数据库、机构仓储收录的论文：
 ```
-作者. (年份). 论文题目 [博士/硕士学位论文]. 学校. 来源
+作者. (年份). 论文题目（出版编号，如有）[博士/硕士学位论文, 授予学位的机构]. 数据库或仓储名称. URL（适用时）
 ```
 
-示例：
+未出版的论文：
 ```
-李四. (2022). 人工智能辅助教学系统设计研究 [博士学位论文]. 北京大学. 中国知网
+作者. (年份). 论文题目 [未出版的博士/硕士学位论文]. 授予学位的机构.
 ```
+
+英文论文类型分别使用 `Doctoral dissertation`、`Master's thesis`；未出版时加 `Unpublished`。按真实出版状态选择，不猜补编号或网址。
 
 **会议论文：**
 ```
@@ -84,27 +92,30 @@ Brown, T. (2018). Design thinking (2nd ed.). Harvard Business Review Press.
 ```
 作者或组织. (年份, 月日). 页面标题. 网站名称. URL
 ```
+作者与网站名称指向同一机构时省略网站名称，避免重复。
 
 示例：
 ```
-教育部. (2023, 3月15日). 关于深化教育教学改革的意见. 中华人民共和国教育部. http://www.moe.gov.cn/xxx
+教育部. (2023, 3月15日). 关于深化教育教学改革的意见. http://www.moe.gov.cn/xxx
 
 World Health Organization. (2023, January 5). Mental health. https://www.who.int/mental_health
 ```
 
 ### 3. 常见问题
 
-**多次引用同一作者：**
-- 按年份先后排列
-- 同年用a、b、c区分
+**同一作者的多项著作：**
+- 参考文献列表中，作者及排列顺序相同的条目按年份先后排列；论述顺序不受此限制
+- 同一作者同年多项著作用a、b、c区分，字母须与文末列表对应
 
 **无日期文献：**
 - 使用 (n.d.)
 
 **中文文献：**
-- 作者姓名：姓在前，名在后，名缩写
+- 保留汉字姓名时写完整姓名，不把汉字名字缩成字母或只留首字；具体中文排列和连接符按目标机构规范
+- 英文或按要求罗马化的书目姓名用“姓, 名的首字母.”，如 `Zhang, S.`；必须依据来源提供的姓名拼写，不能从不完整信息猜写
+- 文末作者列表与文内简写不同：APA 7 的条目不超过20位作者时全部列出；21位及以上列前19位、省略号和末位作者
 - 期刊名不缩写
-- 使用中文标点
+- 标点、斜体及排序按目标机构采用的 APA 格式统一处理，不将中文本土化规则宣称为通用英文规则
 
 ---
 
@@ -116,7 +127,7 @@ World Health Organization. (2023, January 5). Mental health. https://www.who.int
 - 单作者：（作者姓 页码）
 - 双作者：（作者1姓 and 作者2姓 页码）
 - 三作者及以上：（作者1姓 et al. 页码）
-- 无作者：（"文章标题缩写" 页码）
+- 无作者：用缩略题名代替作者，短篇作品题名加引号，书名等独立作品题名用斜体
 
 示例：
 ```
@@ -161,8 +172,8 @@ World Health Organization. "Mental Health." WHO, 5 Jan. 2023, www.who.int/mental
 
 - 标题使用斜体（书籍、期刊）
 - 文章标题使用引号
-- 使用活页（hanging indent）
-- 按作者姓氏字母排序
+- 使用悬挂缩进（hanging indent）：每条文献首行顶格，第二行及以后缩进0.5英寸（1.27厘米）；在段落设置中选择“特殊格式：悬挂”，不要用空格凑齐
+- 按条目首项排序，通常为作者姓氏；无作者时按题名排序
 
 ---
 
@@ -191,7 +202,7 @@ World Health Organization. "Mental Health." WHO, 5 Jan. 2023, www.who.int/mental
 Wang, Ming, and Li Hua. 2021. "AI Applications in Education." Educational Research 42: 45-52.
 ```
 
-### 2. 注释- bibliography制（Notes-Bibliography）
+### 2. 注释—书目制（Notes and Bibliography）
 
 **脚注/尾注格式：**
 ```
@@ -201,7 +212,7 @@ Wang, Ming, and Li Hua. 2021. "AI Applications in Education." Educational Resear
 示例：
 ```
 ¹ Ming Wang and Li Hua, "AI Applications in Education," Educational Research 42, no. 3 (2021): 45-52.
-``
+```
 
 **参考文献格式：**
 ```
@@ -211,7 +222,7 @@ Wang, Ming, and Li Hua. 2021. "AI Applications in Education." Educational Resear
 ### 3. 适用场景
 
 - **Author-Date：** 自然科学、社会科学
-- **Notes-Bibliography：** 历史学、文学、艺术
+- **Notes and Bibliography：** 历史学、文学、艺术
 
 ---
 
@@ -287,7 +298,7 @@ Wang, Ming, and Li Hua. 2021. "AI Applications in Education." Educational Resear
 
 ### 4. 标点符号
 
-- 使用中文标点
+- 按所用标准及校方模板统一著录标点，避免全角与半角混用；本页模板使用 `. , :` 等分隔符，不将正文中文标点习惯直接套入书目
 - 作者间用逗号分隔
 - 文献类型标识用方括号
 
@@ -346,7 +357,7 @@ Wang, Ming, and Li Hua. 2021. "AI Applications in Education." Educational Resear
 ### 2. 法律文献
 
 **Bluebook格式（法学专用）：**
-- 案例：案例名称, 卷号 报告 页码 (年份)
+- 判例：判例名称, 卷号 判例汇编缩写 起始页码 (法院及年份，按具体规则著录)
 - 法规：法规名称, 编号条款 (年份)
 
 ### 3. 报纸文章
@@ -361,14 +372,14 @@ Wang, Ming, and Li Hua. 2021. "AI Applications in Education." Educational Resear
 作者. "文章标题." 报纸名称, 日 月 年份, 版次.
 ```
 
-### 4. 个人通讯
+### 4. 个人通信
 
 **APA格式：**
 ```
-（作者, 个人通讯, 日期）
+（通信者, 个人通信, 日期）
 ```
 
-注：个人通讯仅在文内引用，不列入参考文献列表。
+注：APA 中无法由读者检索的个人通信仅在文内引用，不列入参考文献列表；已公开归档、可检索的内容按其实际来源类型处理。
 
 ---
 
@@ -376,7 +387,7 @@ Wang, Ming, and Li Hua. 2021. "AI Applications in Education." Educational Resear
 
 ### 提交前检查：
 
-- [ ] 所有引用的文献都出现在参考文献列表中
+- [ ] 按所选体例应列入参考文献的引用均已列出，个人通信等规定例外除外
 - [ ] 参考文献列表中的文献都在文内引用过
 - [ ] 文内引用格式统一
 - [ ] 参考文献排序正确
@@ -386,3 +397,11 @@ Wang, Ming, and Li Hua. 2021. "AI Applications in Education." Educational Resear
 - [ ] DOI/URL可访问
 - [ ] 中英文文献格式分别处理
 - [ ] 无拼写错误
+
+## 九、规则核对入口
+
+- [Purdue OWL：APA 文内作者引用](https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/in_text_citations_author_authors.html)
+- [Purdue OWL：APA 直接引用与定位](https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/in_text_citations_the_basics.html)
+- [Purdue OWL：APA 参考文献基本规则](https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/reference_list_basic_rules.html)
+- [Purdue OWL：MLA Works Cited 排版](https://owl.purdue.edu/owl/research_and_citation/mla_style/mla_formatting_and_style_guide/mla_works_cited_page_basic_format.html)
+- [Chicago 官方引文速查](https://www.chicagomanualofstyle.org/tools_citationguide.html)
