@@ -53,6 +53,16 @@
 + 短视频已成为大学生日常媒介使用的重要组成部分，其影响也引发了不同看法。
 ```
 
+仓库附有 [示例 Word](./liberal-arts-paper-writer/示例论文_人工智能在教育中的应用研究.docx)，用于查看排版，正文论断与其余书目仍须逐条核验，不作为可直接引用的论文。新建文档默认 A4，12pt 正文首行缩进约 0.847cm（2 字符）；修改字号时自动重算，显式厘米值优先。作者与最后修改者设为 `user`，文档属性中的备注清空。
+
+在仓库根目录执行以下命令可重新生成并覆盖该示例：
+
+```bash
+python liberal-arts-paper-writer/scripts/generate_paper_docx.py
+```
+
+载入学校模板时保留原纸张尺寸；`style=None` 时继承模板段落样式，作者、最后修改者与备注仍按上述规则设置。
+
 ## 设计原则
 
 1. **按阶段交付，而不是一键黑盒。** 按请求交付当前阶段，不自动扩成全流程。
@@ -154,9 +164,11 @@ liberal-arts-paper-writer/                  # 仓库根目录
 ├── README.md
 ├── LICENSE
 ├── requirements.txt                        # Word 生成依赖
+├── darwin-runs/                            # 历次评测报告与成果卡片
 └── liberal-arts-paper-writer/              # 技能本体（复制这一层）
     ├── SKILL.md                            # 流程、规则、检查点
     ├── test-prompts.json                   # 7 条评测用例
+    ├── 示例论文_人工智能在教育中的应用研究.docx  # A4 版式示例
     ├── assets/
     │   ├── outline_template.md             # 大纲模板
     │   ├── review_template.md              # 文献综述模板

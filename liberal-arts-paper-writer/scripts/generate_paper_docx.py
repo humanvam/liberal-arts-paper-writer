@@ -3,14 +3,13 @@
 文科论文 Word 文档生成器
 
 两种用法：
-1. 默认示例版式（宋体/黑体，具体格式按学校或期刊要求调整）
+1. 默认示例版式（A4、宋体/黑体、正文首行缩进2字符，具体格式按学校或期刊要求调整）
 2. 套模板：
     - template_path=模板.docx  → 载入模板后在末尾追加，不替换占位内容
    - style={...}              → 用字典逐项覆盖字体、字号、行距、缩进、页边距
 """
 
 import os
-import sys
 from docx import Document
 from docx.shared import Pt, Cm
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -21,7 +20,7 @@ DEFAULTS = {
     'title': {'cn': '黑体', 'en': 'Times New Roman', 'size': 16, 'bold': True, 'align': 'center'},
     'heading': {'cn': '黑体', 'en': 'Times New Roman', 'size': 14, 'bold': True, 'align': 'left'},
     'abstract_title': {'cn': '黑体', 'en': 'Times New Roman', 'size': 12, 'bold': True},
-    'body': {'cn': '宋体', 'en': 'Times New Roman', 'size': 12, 'first_indent': 0.74, 'line': None},
+    'body': {'cn': '宋体', 'en': 'Times New Roman', 'size': 12, 'first_indent': None, 'line': None},
     'ref': {'cn': '宋体', 'en': 'Times New Roman', 'size': 10.5},
     'margins': {'top': 2.54, 'bottom': 2.54, 'left': 3.17, 'right': 3.17},
 }
@@ -40,6 +39,9 @@ def _merge_style(style):
     for block, cfg in (style or {}).items():
         if block in merged and isinstance(cfg, dict):
             merged[block].update(cfg)
+    # None 表示按最终正文字号换算2字符；显式厘米值（包括0）优先。
+    if merged['body']['first_indent'] is None:
+        merged['body']['first_indent'] = 2 * merged['body']['size'] * 2.54 / 72
     return merged
 
 
@@ -71,7 +73,7 @@ def _fmt_para(para, cfg):
         return
     if cfg.get('align') in ALIGN:
         para.alignment = ALIGN[cfg['align']]
-    if cfg.get('first_indent'):
+    if cfg.get('first_indent') is not None:
         para.paragraph_format.first_line_indent = Cm(cfg['first_indent'])
     if cfg.get('line'):
         para.paragraph_format.line_spacing = Pt(cfg['line'])
@@ -97,14 +99,27 @@ def create_paper_document(title, abstract, keywords, sections, references, outpu
         sections: 正文章节列表，元素为 {'title': '章节标题', 'content': ['段落', ...]}
         references: 参考文献列表
         output_path: 输出文件路径
-        style: 可选，字体、字号、段落格式和页边距字典；未给出的键从 DEFAULTS 合并
+        style: 可选，字体、字号、段落格式和页边距字典；未给出的键从 DEFAULTS 合并。
+               body.first_indent 单位为cm；None或未传时按最终字号换算2字符，0表示不缩进
         template_path: 可选，.docx 样板路径；在底稿末尾追加，不定位替换占位内容
+                       输出与模板指向同一文件时抛出 ValueError，保留原模板
     """
     use_template = bool(template_path)
     if use_template:
+        if (os.path.normcase(os.path.realpath(output_path)) ==
+                os.path.normcase(os.path.realpath(template_path)) or
+                (os.path.exists(output_path) and os.path.samefile(output_path, template_path))):
+            raise ValueError('输出路径不能指向原模板，请另选文件名。')
         doc = Document(template_path)
     else:
         doc = Document()
+        for section in doc.sections:
+            section.page_width = Cm(21)
+            section.page_height = Cm(29.7)
+
+    doc.core_properties.author = 'user'
+    doc.core_properties.last_modified_by = 'user'
+    doc.core_properties.comments = ''
 
     custom = _merge_style(style)
     apply_explicit = (not use_template) or bool(style)
@@ -187,11 +202,10 @@ def create_sample_paper():
     """创建示例论文（默认版式）"""
     title = '人工智能在教育中的应用研究'
 
-    abstract = ('随着人工智能技术的快速发展，其在教育领域的应用日益广泛。本文通过文献综述和案例分析，'
-                '系统梳理了人工智能在教育中的应用现状，包括智能辅导系统、自适应学习平台、教育机器人等方面。'
-                '研究发现，人工智能技术能够有效提升教学效率、个性化学习体验和教育管理质量。'
-                '然而，当前应用仍面临数据隐私、技术伦理、教师角色转变等挑战。'
-                '本文最后提出了促进人工智能与教育深度融合的对策建议。')
+    abstract = ('本文档为版式示例，用于展示论文标题、摘要、关键词、章节及参考文献的排版。'
+                '正文以人工智能教育应用为选题，演示研究问题与研究设计的表述，未开展系统文献综述、'
+                '案例调查或效果检验，不报告教学成效。文末条目用于著录演示，不能据此认定正文论断已获支持；'
+                '正式写作时须核验题录、阅读相关内容，并建立文内引用与书目的对应关系。')
 
     keywords = ['人工智能', '教育应用', '智能教育', '个性化学习', '教育技术']
 
@@ -199,21 +213,21 @@ def create_sample_paper():
         {
             'title': '一、引言',
             'content': [
-                '近年来，人工智能技术取得了突破性进展，其在各个领域的应用日益深入。在教育领域，人工智能技术的应用正在引发一场深刻的教育变革。',
-                '本研究旨在系统梳理人工智能在教育中的应用现状，分析其面临的挑战，并提出促进人工智能与教育深度融合的对策建议。'
+                '近年来，人工智能教育应用可作为课程论文的选题方向。本示例拟讨论的问题是：在具体教学情境中，如何区分工具使用体验与实际学习效果？这一问题仍需以明确的研究对象和已读材料加以细化。',
+                '后续研究可选择一种教学应用，先核对相关文献的对象、方法和结论，再设计评价方式。拟开展的比较与调查不作为已经完成的研究报告。'
             ]
         },
         {
             'title': '二、人工智能教育应用的理论基础',
             'content': [
-                '人工智能在教育中的应用有着深厚的理论基础。建构主义学习理论强调学习者主动建构知识的过程，为智能辅导系统的设计提供了理论指导。',
-                '认知负荷理论关注学习过程中的信息加工机制，为智能教学系统的界面设计和内容呈现提供了重要参考。'
+                '理论部分需要说明所选概念如何对应研究问题，而不是仅列出理论名称。正式撰写前，应阅读理论原文或可信解释，记录可引用的段落及其适用条件。',
+                '若考虑认知负荷等分析视角，需先明确测量指标与证据来源；本示例不预设某种技术必然改善学习，也不以参考文献题名代替效果证据。'
             ]
         },
     ]
 
     references = [
-        '余胜泉, 王琦. 人工智能教师的未来角色[J]. 开放教育研究, 2019, 25(1): 16-28.',
+        '余胜泉. 人工智能教师的未来角色[J]. 开放教育研究, 2018, 24(1): 16-28.',
         '祝智庭, 彭红超. 智慧教育新发展：从翻转课堂到智慧课堂及智慧学习空间[J]. 开放教育研究, 2016, 22(1): 18-26.',
     ]
 
